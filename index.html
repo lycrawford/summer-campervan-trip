@@ -140,32 +140,6 @@
       object-fit: contain;
     }
 
-    .map-toggle {
-      position: absolute;
-      top: 14px;
-      right: 14px;
-      z-index: 2;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-height: 36px;
-      padding: 8px 10px;
-      border: 1px solid rgba(21, 33, 28, 0.18);
-      border-radius: 8px;
-      background: rgba(255, 253, 248, 0.94);
-      color: var(--ink);
-      font-size: 13px;
-      font-weight: 850;
-      box-shadow: 0 8px 18px rgba(21, 33, 28, 0.16);
-      backdrop-filter: blur(8px);
-    }
-
-    .map-toggle input {
-      width: 16px;
-      height: 16px;
-      accent-color: var(--camp);
-    }
-
     nav {
       position: sticky;
       top: 0;
@@ -810,16 +784,10 @@
         </div>
       </div>
       <div class="map-frame">
-        <label class="map-toggle">
-          <input type="checkbox" id="pin-toggle" checked>
-          Location pins
-        </label>
         <img
           id="route-map"
-          src="option-a-driving-map.png"
-          alt="Option A driving map"
-          data-numbered-src="option-a-driving-map.png"
-          data-route-only-src="option-a-driving-map-route-only.png"
+          src="option-a-driving-map-clean.png"
+          alt="Option A driving route map"
         >
       </div>
     </div>
@@ -872,15 +840,7 @@
         <h2>Maps And Directions</h2>
         <p>Google directions are split into practical chunks so the Bute/Cowal day and the east Kintyre approach to Carradale are easier to follow.</p>
       </div>
-      <div class="route-links" aria-label="Map and Google route links">
-        <a class="route-link" href="campervan-driving-map-zoomable.html#option-a" target="_blank" rel="noopener noreferrer">
-          <strong>Zoomable map</strong>
-          <span>Interactive overview with route layers and location pins.</span>
-        </a>
-        <a class="route-link" href="option-a-driving-map.png" target="_blank" rel="noopener noreferrer">
-          <strong>Static driving map</strong>
-          <span>Numbered route overview with campsites, ferries and day-trip points.</span>
-        </a>
+      <div class="route-links" aria-label="Google route links">
         <a class="route-link" href="https://www.google.com/maps/dir/?api=1&origin=Moniaive%2C+Dumfries+and+Galloway&destination=Roseland+Lodge+Park%2C+Isle+of+Bute&waypoints=Thornhill%2C+Dumfries+and+Galloway%7CSanquhar%2C+Dumfries+and+Galloway%7CNew+Cumnock%7CMorrisons+Ardrossan%7CWemyss+Bay+Ferry+Terminal%7CRothesay%2C+Isle+of+Bute&travelmode=driving" target="_blank" rel="noopener noreferrer">
           <strong>Google: Day 1 to Bute</strong>
           <span>Moniaive via the A76, Ardrossan Morrisons, Wemyss Bay ferry, Rothesay and Roseland.</span>
@@ -1242,7 +1202,7 @@
         </article>
         <article class="fit-card">
           <header><h3><a href="https://www.killegruercaravansite.com/" target="_blank" rel="noopener noreferrer">Killegruer / Muasdale Campsite</a></h3><div class="stay-meta"><span class="dates">4-6 Jul 2026</span><span class="nights">2 nights</span></div></header>
-          <p class="booking-status"><strong>Booked.</strong> Awning confirmed; arrival from 1pm. £32 per night, cash on arrival.</p>
+          <p class="booking-status"><strong>Booked.</strong> Awning confirmed; arrival from 1pm. £64 total, cash on arrival.</p>
           <div class="metric-row"><span>Running</span><span class="rating"><span class="pip on running"></span><span class="pip on running"></span><span class="pip on running"></span><span class="pip on running"></span><span class="pip"></span></span></div>
           <div class="metric-row"><span>Eating</span><span class="rating"><span class="pip on eating"></span><span class="pip on eating"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span></span></div>
           <div class="metric-row"><span>Paddle</span><span class="rating"><span class="pip on paddle"></span><span class="pip on paddle"></span><span class="pip on paddle"></span><span class="pip on paddle"></span><span class="pip"></span></span></div>
@@ -1273,7 +1233,6 @@
     <section class="section" id="ferries">
       <div class="section-head">
         <h2>Ferries</h2>
-        <p>Simple booking list. The three short CalMac hops are booked as all-day one-way tickets. Islay is booked as a return with specific vehicle-reserved sailings, not as an all-day hop. Jura is a same-day return, and optional Gigha would also be a return if you choose that day trip.</p>
       </div>
       <div class="ferry-list">
         <a class="ferry-row" href="https://www.calmac.co.uk/en-gb/route-information/wemyss-bay-rothesay/" target="_blank" rel="noopener noreferrer">
@@ -1338,7 +1297,7 @@
             <tr><td>8</td><td>Sat 4 Jul</td><td><a href="https://www.killegruercaravansite.com/" target="_blank" rel="noopener noreferrer">Killegruer / Muasdale Campsite</a></td><td>Drive Machrihanish Campsite -> Killegruer / Muasdale Campsite. Arrival from 1pm.</td><td>~40m</td><td class="weather-cell" data-weather-date="2026-07-04" data-weather-place="Muasdale" data-lat="55.6420" data-lon="-5.6140"><span class="weather-loading">Loading forecast...</span></td><td>Keeps the west Kintyre beach bases together before Islay.</td></tr>
             <tr><td>9</td><td>Sun 5 Jul</td><td><a href="https://www.killegruercaravansite.com/" target="_blank" rel="noopener noreferrer">Killegruer / Muasdale Campsite</a></td><td>No campsite move. Optional Gigha day trip from Tayinloan, or a slower beach/recovery day.</td><td>~30m each way to Tayinloan + 20m ferry if exploring</td><td class="weather-cell" data-weather-date="2026-07-05" data-weather-place="Muasdale" data-lat="55.6420" data-lon="-5.6140"><span class="weather-loading">Loading forecast...</span></td><td>Cook-in-van night works well here; good breezy midge resilience.</td></tr>
             <tr><td>10</td><td>Mon 6 Jul</td><td><a href="https://islandofislay.co.uk/campsite.php" target="_blank" rel="noopener noreferrer">Port Mor Campsite, Islay</a></td><td>Drive Killegruer / Muasdale -> Kennacraig. Ferry Kennacraig -> Port Askaig, departs 13:00; check-in closes 12:30; arrives 14:55. Drive to Port Mor Campsite.</td><td>~45m drive + 1h55 ferry + 25m</td><td class="weather-cell" data-weather-date="2026-07-06" data-weather-place="Port Charlotte" data-lat="55.7397" data-lon="-6.3783"><span class="weather-loading">Loading forecast...</span></td><td>Island reset; settle in for three nights.</td></tr>
-            <tr><td>11</td><td>Tue 7 Jul</td><td><a href="https://islandofislay.co.uk/campsite.php" target="_blank" rel="noopener noreferrer">Port Mor Campsite, Islay</a></td><td>No campsite move. Port Charlotte / Bruichladdich coastal run works well from camp.</td><td>No move</td><td class="weather-cell" data-weather-date="2026-07-07" data-weather-place="Port Charlotte" data-lat="55.7397" data-lon="-6.3783"><span class="weather-loading">Loading forecast...</span></td><td>Best Islay run-from-camp day.</td></tr>
+            <tr><td>11</td><td>Tue 7 Jul</td><td><a href="https://islandofislay.co.uk/campsite.php" target="_blank" rel="noopener noreferrer">Port Mor Campsite, Islay</a></td><td>No campsite move. Port Charlotte / Bruichladdich coastal run works well from camp. Optional Machir Bay visit later in the day for a big west-coast beach walk; use long lines unless conditions are clearly safe for the dogs.</td><td>No move / local exploring</td><td class="weather-cell" data-weather-date="2026-07-07" data-weather-place="Port Charlotte" data-lat="55.7397" data-lon="-6.3783"><span class="weather-loading">Loading forecast...</span></td><td>Best Islay run-from-camp day, with Machir Bay as a strong beach outing.</td></tr>
             <tr><td>12</td><td>Wed 8 Jul</td><td><a href="https://islandofislay.co.uk/campsite.php" target="_blank" rel="noopener noreferrer">Port Mor Campsite, Islay</a></td><td>Jura day: drive to Port Askaig, ferry to Feolin, continue to Craighouse. Return same way.</td><td>~25m each way on Islay + short Jura ferry</td><td class="weather-cell" data-weather-date="2026-07-08" data-weather-place="Port Charlotte" data-lat="55.7397" data-lon="-6.3783"><span class="weather-loading">Loading forecast...</span></td><td>Keep it flexible around ferry timings and dog energy.</td></tr>
             <tr><td>13</td><td>Thu 9 Jul</td><td><a href="https://tarbertholidaypark.co.uk/" target="_blank" rel="noopener noreferrer">Tarbert Holiday Park Campsite</a></td><td>Drive Port Mor -> Port Askaig. Ferry to Kennacraig, departs 12:35; check-in closes 12:05; arrives 14:30. Drive to Tarbert Holiday Park Campsite for an easy final overnight before home.</td><td>~25m + 1h55 ferry + 20-30m</td><td class="weather-cell" data-weather-date="2026-07-09" data-weather-place="Tarbert" data-lat="55.8620" data-lon="-5.4160"><span class="weather-loading">Loading forecast...</span></td><td>Final tidy-up night, cafe/food fallback, and simple road-home start.</td></tr>
             <tr><td>14</td><td>Fri 10 Jul</td><td>Home</td><td>Drive Tarbert Holiday Park Campsite -> Lochgilphead -> Inveraray -> Moniaive.</td><td>~3h45-4h before stops</td><td class="weather-cell" data-weather-date="2026-07-10" data-weather-place="Tarbert / home route" data-lat="55.8620" data-lon="-5.4160"><span class="weather-loading">Loading forecast...</span></td><td>Mainland return; avoid Ardrossan/Arran ferry suggestions.</td></tr>
@@ -1426,7 +1385,7 @@
           <li>Still to book: Jura same-day return ferry and optional Gigha same-day return ferry.</li>
           <li>All campsites are booked for the current dates.</li>
           <li>Paid: Roseland, Carradale, Machrihanish and Tarbert Holiday Park.</li>
-          <li>Killegruer / Muasdale is £32 per night, cash on arrival; arrival from 1pm and awning confirmed.</li>
+          <li>Killegruer / Muasdale is £64 total, cash on arrival; arrival from 1pm and awning confirmed.</li>
           <li>Port Mor is payment on arrival: expected £66 with EHU for two adults over three nights; payment by card or cash; awning confirmed.</li>
           <li>Awning still to confirm at Tarbert Holiday Park.</li>
           <li>Carradale was booked by phone; arrival is from 2pm and CAMC membership number is needed on arrival.</li>
@@ -1462,11 +1421,6 @@
   </main>
 
   <script>
-    document.getElementById("pin-toggle").addEventListener("change", event => {
-      const image = document.getElementById("route-map");
-      image.src = event.target.checked ? image.dataset.numberedSrc : image.dataset.routeOnlySrc;
-    });
-
     const weatherCells = Array.from(document.querySelectorAll(".weather-cell"));
     const weatherGroups = new Map();
 
