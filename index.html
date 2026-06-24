@@ -1,0 +1,1579 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Summer Campervan Trip</title>
+  <style>
+    :root {
+      --bg: #f3f5f1;
+      --surface: #fffdf8;
+      --surface-soft: #eef4ed;
+      --ink: #15211c;
+      --muted: #5f6b63;
+      --line: #d3dacd;
+      --dark: #16231e;
+      --dark-soft: #21342c;
+      --camp: #238b63;
+      --ferry: #1f78b4;
+      --visit: #c77a22;
+      --home: #626a72;
+      --accent: #cf6f2a;
+      --warning: #8f5b18;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+    }
+
+    a {
+      color: inherit;
+      text-underline-offset: 3px;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    .hero {
+      background: var(--dark);
+      color: #f8fff7;
+    }
+
+    .hero-inner {
+      max-width: 1500px;
+      margin: 0 auto;
+      min-height: 620px;
+      display: grid;
+      grid-template-columns: minmax(360px, 0.82fr) minmax(620px, 1.18fr);
+      gap: 26px;
+      padding: 34px;
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .eyebrow {
+      color: #ffbd73;
+      text-transform: uppercase;
+      font-size: 13px;
+      font-weight: 850;
+      letter-spacing: 0;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      max-width: 620px;
+      font-size: clamp(46px, 5.8vw, 82px);
+      line-height: 0.96;
+      letter-spacing: 0;
+      margin-bottom: 20px;
+    }
+
+    .hero-copy p {
+      max-width: 610px;
+      color: #dce8df;
+      font-size: 18px;
+      line-height: 1.48;
+    }
+
+    .hero-summary {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      max-width: 620px;
+    }
+
+    .summary-tile {
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 8px;
+      padding: 14px;
+    }
+
+    .summary-label {
+      color: #adc1b5;
+      font-size: 12px;
+      font-weight: 850;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .summary-value {
+      font-size: 24px;
+      line-height: 1.08;
+      font-weight: 900;
+    }
+
+    .map-frame {
+      min-height: 560px;
+      position: relative;
+      align-self: stretch;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 8px;
+      background: #dfe6df;
+    }
+
+    .map-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .map-toggle {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 36px;
+      padding: 8px 10px;
+      border: 1px solid rgba(21, 33, 28, 0.18);
+      border-radius: 8px;
+      background: rgba(255, 253, 248, 0.94);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 850;
+      box-shadow: 0 8px 18px rgba(21, 33, 28, 0.16);
+      backdrop-filter: blur(8px);
+    }
+
+    .map-toggle input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--camp);
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 6;
+      background: rgba(243, 245, 241, 0.94);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-inner {
+      max-width: 1500px;
+      margin: 0 auto;
+      padding: 10px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .nav-inner a,
+    .button-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      text-decoration: none;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+      padding: 8px 12px;
+      font-size: 14px;
+      font-weight: 850;
+    }
+
+    .shell {
+      max-width: 1500px;
+      margin: 0 auto;
+      padding: 28px;
+    }
+
+    .section {
+      margin-bottom: 34px;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(260px, 0.46fr) minmax(360px, 0.54fr);
+      gap: 26px;
+      align-items: end;
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      font-size: clamp(30px, 3vw, 44px);
+      line-height: 1.02;
+      letter-spacing: 0;
+      margin-bottom: 0;
+    }
+
+    .section-head p,
+    .note {
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 0;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .stat,
+    .route-link,
+    .fit-card,
+    .base-card,
+    .note-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .stat {
+      padding: 18px;
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 850;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .stat-value {
+      font-size: 25px;
+      font-weight: 900;
+      line-height: 1.1;
+    }
+
+    .stat-note {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.42;
+      margin-top: 8px;
+    }
+
+    .route-links {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .route-link {
+      min-height: 92px;
+      padding: 14px;
+      text-decoration: none;
+      display: grid;
+      align-content: start;
+      gap: 8px;
+    }
+
+    .route-link strong {
+      font-size: 15px;
+      line-height: 1.2;
+    }
+
+    .route-link span {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.32;
+    }
+
+    .focus-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .ferry-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .ferry-row {
+      display: grid;
+      grid-template-columns: 132px minmax(220px, 1fr) 160px;
+      gap: 12px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px 14px;
+      text-decoration: none;
+    }
+
+    .ferry-row strong {
+      display: block;
+      font-size: 16px;
+      line-height: 1.15;
+      margin-bottom: 3px;
+    }
+
+    .ferry-row span:last-child {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.25;
+    }
+
+    .operator {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 850;
+      margin: 0;
+      text-transform: uppercase;
+    }
+
+    .ferry-date {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 30px;
+      padding: 6px 9px;
+      border: 1px solid #c9dddc;
+      border-radius: 8px;
+      background: #e9f7f6;
+      color: #17656e;
+      font-size: 13px;
+      font-weight: 900;
+      line-height: 1.15;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .note-card {
+      padding: 18px;
+    }
+
+    .note-card h2 {
+      font-size: 28px;
+      line-height: 1.08;
+      margin-bottom: 12px;
+    }
+
+    .note-card h3 {
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .note-card p {
+      color: var(--muted);
+      line-height: 1.42;
+      margin-bottom: 0;
+    }
+
+    .fit-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .fit-card {
+      padding: 18px;
+    }
+
+    .fit-card header {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: start;
+      margin-bottom: 12px;
+    }
+
+    .fit-card h3 {
+      font-size: 20px;
+      line-height: 1.15;
+      margin-bottom: 0;
+    }
+
+    .stay-meta {
+      display: grid;
+      justify-items: end;
+      gap: 6px;
+    }
+
+    .nights {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 58px;
+      min-height: 30px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface-soft);
+      font-size: 13px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .dates {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 30px;
+      padding: 6px 9px;
+      border: 1px solid #d8cbb8;
+      border-radius: 8px;
+      background: #fff4e6;
+      color: var(--warning);
+      font-size: 13px;
+      font-weight: 900;
+      line-height: 1.15;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .booking-status {
+      margin: 0 0 12px;
+      padding: 9px 10px;
+      border-left: 4px solid var(--camp);
+      border-radius: 6px;
+      background: #edf7ef;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .booking-status strong {
+      color: var(--ink);
+    }
+
+    .metric-row {
+      display: grid;
+      grid-template-columns: 84px 1fr;
+      gap: 10px;
+      align-items: center;
+      margin: 8px 0;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 750;
+    }
+
+    .rating {
+      display: inline-flex;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .pip {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #d7ddd5;
+    }
+
+    .pip.on.running {
+      background: var(--camp);
+    }
+
+    .pip.on.eating {
+      background: var(--visit);
+    }
+
+    .pip.on.paddle {
+      background: var(--ferry);
+    }
+
+    .pip.on.midges {
+      background: var(--home);
+    }
+
+    .fit-reason {
+      color: var(--muted);
+      line-height: 1.42;
+      margin: 14px 0 0;
+    }
+
+    .base-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .base-card {
+      padding: 20px;
+    }
+
+    .base-card header {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: start;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .base-card h3 {
+      font-size: 26px;
+      line-height: 1.08;
+      margin-bottom: 6px;
+    }
+
+    .base-card .intro {
+      color: var(--muted);
+      line-height: 1.45;
+      margin-bottom: 0;
+    }
+
+    .base-content {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .base-col h4 {
+      margin: 0 0 8px;
+      font-size: 13px;
+      line-height: 1.2;
+      color: var(--dark);
+      text-transform: uppercase;
+      letter-spacing: 0;
+    }
+
+    .base-col ul,
+    .stop-list,
+    .plain-list {
+      margin: 0;
+      padding-left: 17px;
+    }
+
+    .base-col li,
+    .stop-list li,
+    .plain-list li {
+      margin-bottom: 7px;
+      color: var(--muted);
+      line-height: 1.38;
+      font-size: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    th {
+      background: var(--dark);
+      color: #f8fff7;
+      padding: 11px 10px;
+      text-align: left;
+      font-size: 12px;
+      vertical-align: top;
+    }
+
+    td {
+      padding: 11px 10px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      font-size: 13px;
+      line-height: 1.36;
+    }
+
+    tbody tr:nth-child(even) td {
+      background: #f4f7f1;
+    }
+
+    tbody tr:nth-child(odd) td {
+      background: var(--surface);
+    }
+
+    .day-table th:nth-child(1),
+    .day-table td:nth-child(1),
+    .stop-table th:nth-child(1),
+    .stop-table td:nth-child(1) {
+      width: 58px;
+      text-align: center;
+      font-weight: 900;
+      color: var(--accent);
+    }
+
+    .day-table th:nth-child(2),
+    .day-table td:nth-child(2) {
+      width: 92px;
+    }
+
+    .day-table th:nth-child(3),
+    .day-table td:nth-child(3) {
+      width: 195px;
+      font-weight: 850;
+    }
+
+    .day-table th:nth-child(5),
+    .day-table td:nth-child(5) {
+      width: 170px;
+    }
+
+    .day-table th:nth-child(6),
+    .day-table td:nth-child(6) {
+      width: 160px;
+    }
+
+    .weather-cell {
+      color: var(--muted);
+    }
+
+    .weather-cell strong {
+      display: block;
+      color: var(--ink);
+      font-size: 15px;
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .weather-place,
+    .weather-detail,
+    .weather-loading,
+    .weather-unavailable {
+      display: block;
+      font-size: 12px;
+      line-height: 1.32;
+    }
+
+    .weather-place {
+      color: var(--muted);
+      font-weight: 850;
+      margin-bottom: 4px;
+    }
+
+    .weather-detail {
+      color: var(--muted);
+    }
+
+    .weather-unavailable {
+      color: var(--warning);
+      font-weight: 800;
+    }
+
+    .stop-table th:nth-child(2),
+    .stop-table td:nth-child(2) {
+      width: 24%;
+      font-weight: 850;
+    }
+
+    .stop-table th:nth-child(3),
+    .stop-table td:nth-child(3) {
+      width: 42%;
+    }
+
+    .stop-table th:nth-child(4),
+    .stop-table td:nth-child(4) {
+      width: 28%;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .legend-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .sources {
+      margin-top: 38px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 1100px) {
+      .hero-inner,
+      .section-head,
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-inner {
+        min-height: auto;
+      }
+
+      .map-frame {
+        min-height: auto;
+      }
+
+      .map-frame img {
+        height: auto;
+      }
+
+      .stat-grid,
+      .focus-grid,
+      .fit-grid,
+      .base-content,
+      .route-links {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 760px) {
+      .hero-inner,
+      .shell {
+        padding: 20px;
+      }
+
+      .hero-summary,
+      .stat-grid,
+      .focus-grid,
+      .fit-grid,
+      .base-content,
+      .route-links {
+        grid-template-columns: 1fr;
+      }
+
+      .ferry-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .base-card header {
+        display: grid;
+      }
+
+      .table-scroll {
+        overflow-x: auto;
+      }
+
+      .day-table,
+      .stop-table {
+        min-width: 1220px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <div>
+          <div class="eyebrow">Settled route - working plan</div>
+          <h1>Summer Campervan Trip</h1>
+          <p>Bute, Cowal, east Kintyre into Carradale, Machrihanish, Muasdale, Islay, Jura and a final Tarbert night. Depart Saturday 27 June 2026, return Friday 10 July 2026.</p>
+        </div>
+        <div class="hero-summary" aria-label="Headline trip facts">
+          <div class="summary-tile">
+            <div class="summary-label">Dates</div>
+            <div class="summary-value">27 Jun - 10 Jul</div>
+          </div>
+          <div class="summary-tile">
+            <div class="summary-label">Nights away</div>
+            <div class="summary-value">13</div>
+          </div>
+          <div class="summary-tile">
+            <div class="summary-label">Main bases</div>
+            <div class="summary-value">6 campsites</div>
+          </div>
+          <div class="summary-tile">
+            <div class="summary-label">Built around</div>
+            <div class="summary-value">dogs + runs</div>
+          </div>
+        </div>
+      </div>
+      <div class="map-frame">
+        <label class="map-toggle">
+          <input type="checkbox" id="pin-toggle" checked>
+          Location pins
+        </label>
+        <img
+          id="route-map"
+          src="option-a-driving-map.png"
+          alt="Option A driving map"
+          data-numbered-src="option-a-driving-map.png"
+          data-route-only-src="option-a-driving-map-route-only.png"
+        >
+      </div>
+    </div>
+  </header>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="#maps">Maps</a>
+      <a href="#shape">Route Shape</a>
+      <a href="#bases">Campsite Bases</a>
+      <a href="#fit">Campsite Fit</a>
+      <a href="#ferries">Ferries</a>
+      <a href="#itinerary">Day By Day</a>
+      <a href="#stops">En Route Stops</a>
+      <a href="#practical">Practical Notes</a>
+    </div>
+  </nav>
+
+  <main class="shell">
+    <section class="stat-grid" aria-label="Trip summary">
+      <div class="stat">
+        <div class="stat-label">Campsites</div>
+        <div class="stat-value">6</div>
+        <div class="stat-note">Roseland, Carradale, Machrihanish, Killegruer, Port Mor and Tarbert.</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Ferries</div>
+        <div class="stat-value">7 planned</div>
+        <div class="stat-note">Plus optional Gigha if the weather and energy line up.</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Driving</div>
+        <div class="stat-value">~13.8h</div>
+        <div class="stat-note">Rounded planning estimate, excluding local exploring.</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Longest day</div>
+        <div class="stat-value">Fri 10 Jul</div>
+        <div class="stat-note">Tarbert Holiday Park to Moniaive via Lochgilphead, ~3h45-4h.</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Best run bases</div>
+        <div class="stat-value">Carradale + Islay</div>
+        <div class="stat-note">Most natural 8-10 km and half-marathon style mornings.</div>
+      </div>
+    </section>
+
+    <section class="section" id="maps">
+      <div class="section-head">
+        <h2>Maps And Directions</h2>
+        <p>Google directions are split into practical chunks so the Bute/Cowal day and the east Kintyre approach to Carradale are easier to follow.</p>
+      </div>
+      <div class="route-links" aria-label="Map and Google route links">
+        <a class="route-link" href="campervan-driving-map-zoomable.html#option-a" target="_blank" rel="noopener noreferrer">
+          <strong>Zoomable map</strong>
+          <span>Interactive overview with route layers and location pins.</span>
+        </a>
+        <a class="route-link" href="option-a-driving-map.png" target="_blank" rel="noopener noreferrer">
+          <strong>Static driving map</strong>
+          <span>Numbered route overview with campsites, ferries and day-trip points.</span>
+        </a>
+        <a class="route-link" href="https://www.google.com/maps/dir/?api=1&origin=Moniaive%2C+Dumfries+and+Galloway&destination=Roseland+Lodge+Park%2C+Isle+of+Bute&waypoints=Wemyss+Bay+Ferry+Terminal%7CRothesay%2C+Isle+of+Bute&travelmode=driving" target="_blank" rel="noopener noreferrer">
+          <strong>Google: Day 1 to Bute</strong>
+          <span>Moniaive, Wemyss Bay ferry, Rothesay and Roseland.</span>
+        </a>
+        <a class="route-link" href="https://www.google.com/maps/dir/?api=1&origin=Roseland+Lodge+Park%2C+Isle+of+Bute&destination=Carradale+Bay+Campsite&waypoints=Rhubodach+Ferry+Terminal%7CColintraive+Ferry+Terminal%7CPortavadie+Ferry+Terminal%7CTarbert%2C+Argyll%7CSkipness+Castle%2C+Kintyre%7CSaddell+Bay%2C+Kintyre&travelmode=driving" target="_blank" rel="noopener noreferrer">
+          <strong>Google: Day 2 east Kintyre</strong>
+          <span>Roseland to Carradale via Portavadie, Tarbert, Skipness and Saddell.</span>
+        </a>
+        <a class="route-link" href="https://www.google.com/maps/dir/?api=1&origin=Carradale+Bay+Campsite&destination=Machrihanish+Campsite&waypoints=Campbeltown%2C+Argyll&travelmode=driving" target="_blank" rel="noopener noreferrer">
+          <strong>Google: Carradale to Machrihanish</strong>
+          <span>Short move with Campbeltown food, fuel and harbour options.</span>
+        </a>
+        <a class="route-link" href="https://www.google.com/maps/dir/?api=1&origin=Machrihanish+Campsite&destination=Tarbert+Holiday+Park%2C+Argyll&waypoints=Killegruer+Caravan+Site%2C+Muasdale%7CKennacraig+Ferry+Terminal%7CPort+Askaig%2C+Isle+of+Islay%7CPort+Charlotte%2C+Isle+of+Islay%7CCraighouse%2C+Isle+of+Jura%7CKennacraig+Ferry+Terminal&travelmode=driving" target="_blank" rel="noopener noreferrer">
+          <strong>Google: Kintyre and Islay</strong>
+          <span>Machrihanish, Muasdale, Islay, Jura and Tarbert Holiday Park.</span>
+        </a>
+        <a class="route-link" href="https://www.google.com/maps/dir/?api=1&origin=Tarbert+Holiday+Park%2C+Argyll&destination=Moniaive%2C+Dumfries+and+Galloway&waypoints=Lochgilphead%7CInveraray&travelmode=driving" target="_blank" rel="noopener noreferrer">
+          <strong>Google: Home via Lochgilphead</strong>
+          <span>Keeps the final drive on the mainland and away from Ardrossan suggestions.</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section" id="shape">
+      <div class="section-head">
+        <h2>Route Shape</h2>
+        <p>Option A is now a cleaner loop: ferry to Bute, cross Cowal, take the east Kintyre coast down to Carradale, then roll west to Machrihanish and Muasdale before the Islay/Jura chapter.</p>
+      </div>
+      <div class="focus-grid">
+        <div class="note-card">
+          <h3>Bute opener</h3>
+          <p>One easy first night keeps the long start gentle and gives the dogs a ferry day without a big campsite setup.</p>
+        </div>
+        <div class="note-card">
+          <h3>East Kintyre</h3>
+          <p>The Carradale approach is now pinned through Skipness and Saddell, so the route follows the scenic east side.</p>
+        </div>
+        <div class="note-card">
+          <h3>Training rhythm</h3>
+          <p>Carradale, Machrihanish and Port Mor give the best early-morning run-from-camp opportunities.</p>
+        </div>
+        <div class="note-card">
+          <h3>Final reset</h3>
+          <p>Tarbert Holiday Park makes the last night simple before the mainland drive home via Lochgilphead and Inveraray.</p>
+        </div>
+      </div>
+      <div class="legend" aria-label="Map key">
+        <div class="legend-row"><span class="dot" style="background: var(--camp)"></span> Campsite / overnight base</div>
+        <div class="legend-row"><span class="dot" style="background: var(--ferry)"></span> Ferry point</div>
+        <div class="legend-row"><span class="dot" style="background: var(--visit)"></span> Optional visit / day trip</div>
+        <div class="legend-row"><span class="dot" style="background: var(--home)"></span> Home</div>
+      </div>
+    </section>
+
+    <section class="section" id="bases">
+      <div class="section-head">
+        <h2>Campsite Base Planner</h2>
+        <p>What to do once you are pitched: day trips, run-from-camp ideas, paddle windows, and food options. Opening times and dog policies can change, so treat restaurants and cafes as booking/check-before-you-go items.</p>
+      </div>
+      <div class="base-grid">
+        <article class="base-card">
+          <header>
+            <div>
+              <h3><a href="https://www.roselandlodgepark.co.uk/" target="_blank" rel="noopener noreferrer">Bute / Roseland Campsite</a></h3>
+              <p class="intro">One-night soft landing near Rothesay. Best used as a relaxed ferry arrival, town wander and dog reset rather than a major training base.</p>
+            </div>
+            <span class="nights">1 night</span>
+          </header>
+          <div class="base-content">
+            <div class="base-col">
+              <h4>Day Trips</h4>
+              <ul>
+                <li>Rothesay promenade, harbour and supplies.</li>
+                <li>Ettrick Bay or Scalpsie Bay for a first beach leg-stretch.</li>
+              </ul>
+            </div>
+            <div class="base-col">
+              <h4>Running</h4>
+              <ul>
+                <li>Easy Rothesay/prom loop for a low-stakes 8 km morning.</li>
+                <li>West Island Way sections if you want more trail but are happy with road joins.</li>
+                <li>Keep this as a lighter run day because it follows the first ferry move.</li>
+              </ul>
+            </div>
+            <div class="base-col">
+              <h4>Paddle</h4>
+              <ul>
+                <li>Rothesay Bay or Ettrick Bay in settled weather.</li>
+                <li>Not a direct-from-campsite paddle priority.</li>
+                <li>Watch ferry wash, wind direction and dogs on busy shorelines.</li>
+              </ul>
+            </div>
+            <div class="base-col">
+              <h4>Food</h4>
+              <ul>
+                <li>Jam Jar coffee shop on the campsite for an easy arrival coffee/snack if open.</li>
+                <li>Use Rothesay for shops, cafes and pub-style food.</li>
+                <li>Good first-night option if you do not want to cook after the ferry.</li>
+                <li>Check dog-friendly seating before committing to dinner.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="base-card">
+          <header>
+            <div>
+              <h3><a href="https://carradalebay.com/" target="_blank" rel="noopener noreferrer">Carradale Bay Campsite</a></h3>
+              <p class="intro">The strongest all-round base for dogs and training: beach, forest, Kintyre Way access and a proper settled three-night rhythm.</p>
+            </div>
+            <span class="nights">3 nights</span>
+          </header>
+          <div class="base-content">
+            <div class="base-col">
+              <h4>Day Trips</h4>
+              <ul>
+                <li>Carradale Bay and village pottering straight from camp.</li>
+                <li>Saddell Bay and east-Kintyre viewpoints if you did not linger en route.</li>
+                <li>Skipness Castle or Tarbert as a bigger outing.</li>
+              </ul>
+            </div>
+            <div class="base-col">
+              <h4>Running</h4>
+              <ul>
+                <li>Beach and forestry loops for 8-10 km canicross mornings.</li>
+                <li>Kintyre Way sections for the best half-marathon style outing.</li>
+                <li>Use one of the three mornings as the main hilly/forest training run.</li>
+              </ul>
+            </div>
+            <div class="base-col">
+              <h4>Paddle</h4>
+              <ul>
+                <li>Carradale Bay is the obvious paddle window in calm conditions.</li>
+                <li>Launch only when swell and wind are kind; it is still open water.</li>
+                <li>Good dog beach time even if paddle conditions are wrong.</li>
+              </ul>
+            </div>
+            <div class="base-col">
+              <h4>Food</h4>
+              <ul>
+                <li>Carradale village for pub/cafe options such as the hotel or local cafe when open.</li>
+                <li>Plan at least one van meal; small villages can be seasonal.</li>
+                <li>Campbeltown becomes the fallback for bigger shops and more choice.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="base-card">
+          <header>
+            <div>
+              <h3><a href="https://www.campkintyre.com/" target="_blank" rel="noopener noreferrer">Machrihanish Campsite</a></h3>
+              <p class="intro">Breezy west-coast base with big beach energy, Campbeltown nearby and strong midge resilience. Great for recovery runs and weather-dependent paddling.</p>
+            </div>
+            <span class="nights">3 nights</span>
+          </header>
+          <div class="base-content">
+            <div class="base-col">
+              <h4>Day Trips</h4>
+              <ul>
+                <li>Campbeltown harbour, shops and food.</li>
+                <li>Southend, Dunaverty Bay and Mull of Kintyre viewpoint in clear weather.</li>
+                <li>Davaar Island only if tides are right and you are happy managing the dogs carefully.</li>
+              </ul>
+            </div>
+            <div class="base-col">
+              <h4>Running</h4>
+              <ul>
+                <li>Machrihanish Bay and Westport Beach out-and-back for 8-10 km.</li>
+                <li>Road/verge links towards Campbeltown for longer steady miles.</li>
+                <li>Best as a flatter coastal block after Carradale's forest/hill work.</li>
+              </ul>
+            </div>
+            <div class="base-col">
+              <h4>Paddle</h4>
+              <ul>
+                <li>Machrihanish is exposed Atlantic water; only use calm, settled windows.</li>
+                <li>Campbeltown Loch is the more sheltered fallback.</li>
+                <li>West-facing beaches are excellent dog walks even on no-paddle days.</li>
+              </ul>
+            </div>
+            <div class="base-col">
+              <h4>Food</h4>
+              <ul>
+                <li>Machrihanish village has pub/restaurant options to check for opening and dog access.</li>
+                <li>Campbeltown gives the most reliable choice for meals, shops and fuel.</li>
+                <li>This is a good base for your husband's town/food balance.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="base-card">
+          <header>
+            <div>
+              <h3><a href="https://www.killegruercaravansite.com/" target="_blank" rel="noopener noreferrer">Killegruer / Muasdale Campsite</a></h3>
+              <p class="intro">Quiet, open, beachy west Kintyre. Excellent for midge resilience and a slower dog day, weaker for walkable food.</p>
+            </div>
+            <span class="nights">2 nights</span>
+          </header>
+          <div class="base-content">
+            <div class="base-col">
+              <h4>Day Trips</h4>
+              <ul>
+                <li>Optional Gigha day trip from Tayinloan.</li>
+                <li>Muasdale and west Kintyre beaches for a simple local day.</li>
+                <li>Glenbarr, Tayinloan or sunset viewpoints if you want a small outing.</li>
+              </ul>
+            </div>
+            <div class="base-col">
+              <h4>Running</h4>
+              <ul>
+                <li>Quiet coastal road and beach combinations for 8-10 km.</li>
+                <li>Longer runs are possible but more road/verge based than Carradale.</li>
+                <li>Good recovery pace terrain after the bigger Carradale/Machrihanish mornings.</li>
+              </ul>
+            </div>
+            <div class="base-col">
+              <h4>Paddle</h4>
+              <ul>
+                <li>Muasdale/Killegruer beaches in calm conditions.</li>
+                <li>Gigha can offer lovely paddle windows if wind and ferry timing work.</li>
+                <li>West-facing water can change quickly; treat it as a bonus, not a plan.</li>
+              </ul>
+            </div>
+            <div class="base-col">
+              <h4>Food</h4>
+              <ul>
+                <li>Cook-in-van base. Do not rely on easy walkable food here.</li>
+                <li>Check Glenbarr/Tayinloan options seasonally before arrival.</li>
+                <li>Stock up in Campbeltown or Tarbert before this quieter stop.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="base-card">
+          <header>
+            <div>
+              <h3><a href="https://islandofislay.co.uk/campsite.php" target="_blank" rel="noopener noreferrer">Port Mor Campsite, Islay</a></h3>
+              <p class="intro">Three-night island base with Port Charlotte close by, Loch Indaal for coastal runs and paddle windows, and the Jura day-trip option.</p>
+            </div>
+            <span class="nights">3 nights</span>
+          </header>
+          <div class="base-content">
+            <div class="base-col">
+              <h4>Day Trips</h4>
+              <ul>
+                <li>Port Charlotte, Bruichladdich and Bowmore around Loch Indaal.</li>
+                <li>Finlaggan as a compact cultural stop from Port Askaig side.</li>
+                <li>Jura day trip to Craighouse if ferry timings and energy are right.</li>
+              </ul>
+            </div>
+            <div class="base-col">
+              <h4>Running</h4>
+              <ul>
+                <li>Port Charlotte to Bruichladdich out-and-back for a strong 8-10 km option.</li>
+                <li>Loch Indaal roads and paths for flatter ultra-training miles.</li>
+                <li>Use early mornings for canicross before villages and roads get busier.</li>
+              </ul>
+            </div>
+            <div class="base-col">
+              <h4>Paddle</h4>
+              <ul>
+                <li>Loch Indaal is the best paddle prospect of the trip if weather is settled.</li>
+                <li>Launch decisions should follow tide, wind and local access conditions.</li>
+                <li>Good non-paddle fallback: shore walks around Port Charlotte.</li>
+              </ul>
+            </div>
+            <div class="base-col">
+              <h4>Food</h4>
+              <ul>
+                <li>Port Charlotte has hotel/pub food options to check and book.</li>
+                <li>Bruichladdich and Bowmore add cafes, shops and distillery-area stops.</li>
+                <li>Port Mor facilities are useful, but treat opening as seasonal/check-ahead.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="base-card">
+          <header>
+            <div>
+              <h3><a href="https://tarbertholidaypark.co.uk/" target="_blank" rel="noopener noreferrer">Tarbert Holiday Park Campsite</a></h3>
+              <p class="intro">Final mainland staging night. Useful for showers, reset, a short run, and a cleaner Friday departure via Lochgilphead.</p>
+            </div>
+            <span class="nights">1 night</span>
+          </header>
+          <div class="base-content">
+            <div class="base-col">
+              <h4>Day Trips</h4>
+              <ul>
+                <li>Tarbert harbour and castle viewpoint if you arrive early enough.</li>
+                <li>Crinan Canal, Inveraray or Rest and Be Thankful work better on the home day.</li>
+                <li>Use this as a reset night rather than a cram-everything stop.</li>
+              </ul>
+            </div>
+            <div class="base-col">
+              <h4>Running</h4>
+              <ul>
+                <li>Short Kintyre Way or forestry-style shakeout near Tarbert.</li>
+                <li>Keep it 8 km or less unless you arrive very fresh from Islay.</li>
+                <li>Best purpose: move the legs before the longer home drive.</li>
+              </ul>
+            </div>
+            <div class="base-col">
+              <h4>Paddle</h4>
+              <ul>
+                <li>West Loch Tarbert or harbour-side water only if access and conditions are clear.</li>
+                <li>This is not a priority paddle base compared with Port Mor or Carradale.</li>
+                <li>Keep board faff low before the return day.</li>
+              </ul>
+            </div>
+            <div class="base-col">
+              <h4>Food</h4>
+              <ul>
+                <li>Check the holiday park cafe/food offer before arrival.</li>
+                <li>Tarbert village gives the strongest pub/restaurant fallback, usually by short drive or taxi.</li>
+                <li>Good final-night choice if you want not-cooking energy.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="fit">
+      <div class="section-head">
+        <h2>Campsite Fit</h2>
+        <p>Dots are relative trip-fit scores. Date ranges are arrival-to-departure for booking. Midge score means resilience: breezy, open and coastal is better.</p>
+      </div>
+      <div class="fit-grid">
+        <article class="fit-card">
+          <header><h3><a href="https://www.roselandlodgepark.co.uk/" target="_blank" rel="noopener noreferrer">Bute / Roseland Campsite</a></h3><div class="stay-meta"><span class="dates">27-28 Jun 2026</span><span class="nights">1 night</span></div></header>
+          <p class="booking-status"><strong>Booked and paid.</strong> No awning.</p>
+          <div class="metric-row"><span>Running</span><span class="rating"><span class="pip on running"></span><span class="pip on running"></span><span class="pip on running"></span><span class="pip"></span><span class="pip"></span></span></div>
+          <div class="metric-row"><span>Eating</span><span class="rating"><span class="pip on eating"></span><span class="pip on eating"></span><span class="pip on eating"></span><span class="pip on eating"></span><span class="pip"></span></span></div>
+          <div class="metric-row"><span>Paddle</span><span class="rating"><span class="pip on paddle"></span><span class="pip on paddle"></span><span class="pip on paddle"></span><span class="pip"></span><span class="pip"></span></span></div>
+          <div class="metric-row"><span>Midges</span><span class="rating"><span class="pip on midges"></span><span class="pip on midges"></span><span class="pip on midges"></span><span class="pip on midges"></span><span class="pip"></span></span></div>
+          <p class="fit-reason">Gentle first ferry night with town access and a low-pressure start.</p>
+        </article>
+        <article class="fit-card">
+          <header><h3><a href="https://carradalebay.com/" target="_blank" rel="noopener noreferrer">Carradale Bay Campsite</a></h3><div class="stay-meta"><span class="dates">28 Jun-1 Jul 2026</span><span class="nights">3 nights</span></div></header>
+          <p class="booking-status"><strong>Booked by phone and paid.</strong> Awning confirmed; arrival from 2pm. CAMC membership number needed on arrival.</p>
+          <div class="metric-row"><span>Running</span><span class="rating"><span class="pip on running"></span><span class="pip on running"></span><span class="pip on running"></span><span class="pip on running"></span><span class="pip on running"></span></span></div>
+          <div class="metric-row"><span>Eating</span><span class="rating"><span class="pip on eating"></span><span class="pip on eating"></span><span class="pip on eating"></span><span class="pip"></span><span class="pip"></span></span></div>
+          <div class="metric-row"><span>Paddle</span><span class="rating"><span class="pip on paddle"></span><span class="pip on paddle"></span><span class="pip on paddle"></span><span class="pip on paddle"></span><span class="pip"></span></span></div>
+          <div class="metric-row"><span>Midges</span><span class="rating"><span class="pip on midges"></span><span class="pip on midges"></span><span class="pip on midges"></span><span class="pip"></span><span class="pip"></span></span></div>
+          <p class="fit-reason">Best forest/beach running base and the strongest canicross fit.</p>
+        </article>
+        <article class="fit-card">
+          <header><h3><a href="https://www.campkintyre.com/" target="_blank" rel="noopener noreferrer">Machrihanish Campsite</a></h3><div class="stay-meta"><span class="dates">1-4 Jul 2026</span><span class="nights">3 nights</span></div></header>
+          <p class="booking-status"><strong>Booked and paid.</strong> Awning confirmed.</p>
+          <div class="metric-row"><span>Running</span><span class="rating"><span class="pip on running"></span><span class="pip on running"></span><span class="pip on running"></span><span class="pip on running"></span><span class="pip"></span></span></div>
+          <div class="metric-row"><span>Eating</span><span class="rating"><span class="pip on eating"></span><span class="pip on eating"></span><span class="pip on eating"></span><span class="pip on eating"></span><span class="pip"></span></span></div>
+          <div class="metric-row"><span>Paddle</span><span class="rating"><span class="pip on paddle"></span><span class="pip on paddle"></span><span class="pip on paddle"></span><span class="pip on paddle"></span><span class="pip"></span></span></div>
+          <div class="metric-row"><span>Midges</span><span class="rating"><span class="pip on midges"></span><span class="pip on midges"></span><span class="pip on midges"></span><span class="pip on midges"></span><span class="pip on midges"></span></span></div>
+          <p class="fit-reason">Breezy beach base, Campbeltown nearby and useful paddle/run flexibility.</p>
+        </article>
+        <article class="fit-card">
+          <header><h3><a href="https://www.killegruercaravansite.com/" target="_blank" rel="noopener noreferrer">Killegruer / Muasdale Campsite</a></h3><div class="stay-meta"><span class="dates">4-6 Jul 2026</span><span class="nights">2 nights</span></div></header>
+          <p class="booking-status"><strong>Booked.</strong> Awning confirmed; arrival from 1pm. £32 per night, cash on arrival.</p>
+          <div class="metric-row"><span>Running</span><span class="rating"><span class="pip on running"></span><span class="pip on running"></span><span class="pip on running"></span><span class="pip on running"></span><span class="pip"></span></span></div>
+          <div class="metric-row"><span>Eating</span><span class="rating"><span class="pip on eating"></span><span class="pip on eating"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span></span></div>
+          <div class="metric-row"><span>Paddle</span><span class="rating"><span class="pip on paddle"></span><span class="pip on paddle"></span><span class="pip on paddle"></span><span class="pip on paddle"></span><span class="pip"></span></span></div>
+          <div class="metric-row"><span>Midges</span><span class="rating"><span class="pip on midges"></span><span class="pip on midges"></span><span class="pip on midges"></span><span class="pip on midges"></span><span class="pip on midges"></span></span></div>
+          <p class="fit-reason">Keeps west Kintyre together; breezy and beachy, but weaker food access.</p>
+        </article>
+        <article class="fit-card">
+          <header><h3><a href="https://islandofislay.co.uk/campsite.php" target="_blank" rel="noopener noreferrer">Port Mor Campsite, Islay</a></h3><div class="stay-meta"><span class="dates">6-9 Jul 2026</span><span class="nights">3 nights</span></div></header>
+          <p class="booking-status"><strong>Booked.</strong> Awning confirmed; payment on arrival. Expected total: £66 with EHU for two adults over three nights; payment by card or cash.</p>
+          <div class="metric-row"><span>Running</span><span class="rating"><span class="pip on running"></span><span class="pip on running"></span><span class="pip on running"></span><span class="pip on running"></span><span class="pip"></span></span></div>
+          <div class="metric-row"><span>Eating</span><span class="rating"><span class="pip on eating"></span><span class="pip on eating"></span><span class="pip on eating"></span><span class="pip on eating"></span><span class="pip"></span></span></div>
+          <div class="metric-row"><span>Paddle</span><span class="rating"><span class="pip on paddle"></span><span class="pip on paddle"></span><span class="pip on paddle"></span><span class="pip on paddle"></span><span class="pip"></span></span></div>
+          <div class="metric-row"><span>Midges</span><span class="rating"><span class="pip on midges"></span><span class="pip on midges"></span><span class="pip on midges"></span><span class="pip on midges"></span><span class="pip"></span></span></div>
+          <p class="fit-reason">Coastal running, Port Charlotte access and the Jura day-trip window.</p>
+        </article>
+        <article class="fit-card">
+          <header><h3><a href="https://tarbertholidaypark.co.uk/" target="_blank" rel="noopener noreferrer">Tarbert Holiday Park Campsite</a></h3><div class="stay-meta"><span class="dates">9-10 Jul 2026</span><span class="nights">1 night</span></div></header>
+          <p class="booking-status"><strong>Booked and paid.</strong> Awning TBC.</p>
+          <div class="metric-row"><span>Running</span><span class="rating"><span class="pip on running"></span><span class="pip on running"></span><span class="pip on running"></span><span class="pip on running"></span><span class="pip"></span></span></div>
+          <div class="metric-row"><span>Eating</span><span class="rating"><span class="pip on eating"></span><span class="pip on eating"></span><span class="pip on eating"></span><span class="pip on eating"></span><span class="pip"></span></span></div>
+          <div class="metric-row"><span>Paddle</span><span class="rating"><span class="pip on paddle"></span><span class="pip on paddle"></span><span class="pip on paddle"></span><span class="pip on paddle"></span><span class="pip"></span></span></div>
+          <div class="metric-row"><span>Midges</span><span class="rating"><span class="pip on midges"></span><span class="pip on midges"></span><span class="pip on midges"></span><span class="pip"></span><span class="pip"></span></span></div>
+          <p class="fit-reason">Easy final mainland night with Kintyre Way access and the right road-home angle.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="ferries">
+      <div class="section-head">
+        <h2>Ferries</h2>
+        <p>Simple booking list. The three short CalMac hops are booked as all-day one-way tickets. Islay is booked as a return with specific vehicle-reserved sailings, not as an all-day hop. Jura is a same-day return, and optional Gigha would also be a return if you choose that day trip.</p>
+      </div>
+      <div class="ferry-list">
+        <a class="ferry-row" href="https://www.calmac.co.uk/en-gb/route-information/wemyss-bay-rothesay/" target="_blank" rel="noopener noreferrer">
+          <span class="ferry-date">Sat 27 Jun</span>
+          <strong>Wemyss Bay -> Rothesay</strong>
+          <span>CalMac - booked, all-day one-way ticket</span>
+        </a>
+        <a class="ferry-row" href="https://www.calmac.co.uk/en-gb/route-information/colintraive-rhubodach/" target="_blank" rel="noopener noreferrer">
+          <span class="ferry-date">Sun 28 Jun</span>
+          <strong>Rhubodach -> Colintraive</strong>
+          <span>CalMac - booked, all-day one-way ticket</span>
+        </a>
+        <a class="ferry-row" href="https://www.calmac.co.uk/en-gb/route-information/tarbert-loch-fyne-portavadie/" target="_blank" rel="noopener noreferrer">
+          <span class="ferry-date">Sun 28 Jun</span>
+          <strong>Portavadie -> Tarbert</strong>
+          <span>CalMac - booked, all-day one-way ticket</span>
+        </a>
+        <a class="ferry-row" href="https://www.calmac.co.uk/en-gb/route-information/kennacraig-port-askaig-islay-port-ellen-islay/" target="_blank" rel="noopener noreferrer">
+          <span class="ferry-date">Mon 6 + Thu 9 Jul</span>
+          <strong>Kennacraig -> Port Askaig -> Kennacraig</strong>
+          <span>CalMac - booked return. Outbound check-in closes 12:30, departs 13:00, arrives 14:55. Return check-in closes 12:05, departs 12:35, arrives 14:30.</span>
+        </a>
+        <a class="ferry-row" href="https://juraferry.argyll-bute.gov.uk/" target="_blank" rel="noopener noreferrer">
+          <span class="ferry-date">Wed 8 Jul</span>
+          <strong>Port Askaig -> Feolin -> Port Askaig</strong>
+          <span>Jura ferry - still to book. Emailed ferry office to confirm whether the VW California Ocean should be booked as car category.</span>
+        </a>
+        <a class="ferry-row" href="https://www.calmac.co.uk/en-gb/route-information/tayinloan-gigha/" target="_blank" rel="noopener noreferrer">
+          <span class="ferry-date">Sun 5 Jul</span>
+          <strong>Optional: Tayinloan -> Gigha -> Tayinloan</strong>
+          <span>CalMac - optional same-day return, still to book if you decide to go.</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section" id="itinerary">
+      <div class="section-head">
+        <h2>Day By Day</h2>
+        <p>The itinerary leaves Saturday 27 June 2026 and returns Friday 10 July 2026. Weather cells update from Open-Meteo when the page is online; longer-range days may appear only once they enter the forecast window.</p>
+      </div>
+      <div class="table-scroll">
+        <table class="day-table">
+          <thead>
+            <tr>
+              <th>Day</th>
+              <th>Date</th>
+              <th>Overnight</th>
+              <th>Movement plan</th>
+              <th>Moving time</th>
+              <th>Weather</th>
+              <th>Outdoor / dog angle</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>Sat 27 Jun</td><td><a href="https://www.roselandlodgepark.co.uk/" target="_blank" rel="noopener noreferrer">Bute / Roseland Campsite</a></td><td>Drive Moniaive -> Wemyss Bay. Ferry Wemyss Bay -> Rothesay. Drive Rothesay -> Roseland Campsite.</td><td>~2h15 drive + 35m ferry + 5m</td><td class="weather-cell" data-weather-date="2026-06-27" data-weather-place="Rothesay" data-lat="55.8365" data-lon="-5.0551"><span class="weather-loading">Loading forecast...</span></td><td>Gentle first night; keep dog expectations easy after the ferry day.</td></tr>
+            <tr><td>2</td><td>Sun 28 Jun</td><td><a href="https://carradalebay.com/" target="_blank" rel="noopener noreferrer">Carradale Bay Campsite</a></td><td>Drive Roseland -> Rhubodach. Ferry to Colintraive. Drive to Portavadie. Ferry to Tarbert. Drive the east side of Kintyre via Skipness and Saddell to Carradale Bay Campsite.</td><td>~1h35 drives + 5m + 25m ferries</td><td class="weather-cell" data-weather-date="2026-06-28" data-weather-place="Carradale" data-lat="55.5948" data-lon="-5.4713"><span class="weather-loading">Loading forecast...</span></td><td>Arrive into the best forest/beach running base.</td></tr>
+            <tr><td>3</td><td>Mon 29 Jun</td><td><a href="https://carradalebay.com/" target="_blank" rel="noopener noreferrer">Carradale Bay Campsite</a></td><td>No campsite move. Beach, forest and Kintyre Way run options from camp.</td><td>No move</td><td class="weather-cell" data-weather-date="2026-06-29" data-weather-place="Carradale" data-lat="55.5948" data-lon="-5.4713"><span class="weather-loading">Loading forecast...</span></td><td>Good short canicross morning and dog beach time.</td></tr>
+            <tr><td>4</td><td>Tue 30 Jun</td><td><a href="https://carradalebay.com/" target="_blank" rel="noopener noreferrer">Carradale Bay Campsite</a></td><td>No campsite move. Best Carradale long-run day; village and bay pottering afterwards.</td><td>No move</td><td class="weather-cell" data-weather-date="2026-06-30" data-weather-place="Carradale" data-lat="55.5948" data-lon="-5.4713"><span class="weather-loading">Loading forecast...</span></td><td>Use this as the main Kintyre forest/longer-run window.</td></tr>
+            <tr><td>5</td><td>Wed 1 Jul</td><td><a href="https://www.campkintyre.com/" target="_blank" rel="noopener noreferrer">Machrihanish Campsite</a></td><td>Drive Carradale Bay Campsite -> Machrihanish Campsite, likely via Campbeltown for food/fuel.</td><td>~45m-1h</td><td class="weather-cell" data-weather-date="2026-07-01" data-weather-place="Machrihanish" data-lat="55.4251" data-lon="-5.7330"><span class="weather-loading">Loading forecast...</span></td><td>Short move, then beach evening if conditions are good.</td></tr>
+            <tr><td>6</td><td>Thu 2 Jul</td><td><a href="https://www.campkintyre.com/" target="_blank" rel="noopener noreferrer">Machrihanish Campsite</a></td><td>No campsite move. Optional Southend / Mull of Kintyre exploring.</td><td>~20m each way if exploring</td><td class="weather-cell" data-weather-date="2026-07-02" data-weather-place="Machrihanish" data-lat="55.4251" data-lon="-5.7330"><span class="weather-loading">Loading forecast...</span></td><td>Breezy beach run or relaxed exploring day.</td></tr>
+            <tr><td>7</td><td>Fri 3 Jul</td><td><a href="https://www.campkintyre.com/" target="_blank" rel="noopener noreferrer">Machrihanish Campsite</a></td><td>No campsite move. Beach run, paddle board if conditions suit, Campbeltown food/pub option.</td><td>No move / local</td><td class="weather-cell" data-weather-date="2026-07-03" data-weather-place="Machrihanish" data-lat="55.4251" data-lon="-5.7330"><span class="weather-loading">Loading forecast...</span></td><td>Useful food-access day before the quieter Killegruer base.</td></tr>
+            <tr><td>8</td><td>Sat 4 Jul</td><td><a href="https://www.killegruercaravansite.com/" target="_blank" rel="noopener noreferrer">Killegruer / Muasdale Campsite</a></td><td>Drive Machrihanish Campsite -> Killegruer / Muasdale Campsite. Arrival from 1pm.</td><td>~40m</td><td class="weather-cell" data-weather-date="2026-07-04" data-weather-place="Muasdale" data-lat="55.6420" data-lon="-5.6140"><span class="weather-loading">Loading forecast...</span></td><td>Keeps the west Kintyre beach bases together before Islay.</td></tr>
+            <tr><td>9</td><td>Sun 5 Jul</td><td><a href="https://www.killegruercaravansite.com/" target="_blank" rel="noopener noreferrer">Killegruer / Muasdale Campsite</a></td><td>No campsite move. Optional Gigha day trip from Tayinloan, or a slower beach/recovery day.</td><td>~30m each way to Tayinloan + 20m ferry if exploring</td><td class="weather-cell" data-weather-date="2026-07-05" data-weather-place="Muasdale" data-lat="55.6420" data-lon="-5.6140"><span class="weather-loading">Loading forecast...</span></td><td>Cook-in-van night works well here; good breezy midge resilience.</td></tr>
+            <tr><td>10</td><td>Mon 6 Jul</td><td><a href="https://islandofislay.co.uk/campsite.php" target="_blank" rel="noopener noreferrer">Port Mor Campsite, Islay</a></td><td>Drive Killegruer / Muasdale -> Kennacraig. Ferry Kennacraig -> Port Askaig, departs 13:00; check-in closes 12:30; arrives 14:55. Drive to Port Mor Campsite.</td><td>~45m drive + 1h55 ferry + 25m</td><td class="weather-cell" data-weather-date="2026-07-06" data-weather-place="Port Charlotte" data-lat="55.7397" data-lon="-6.3783"><span class="weather-loading">Loading forecast...</span></td><td>Island reset; settle in for three nights.</td></tr>
+            <tr><td>11</td><td>Tue 7 Jul</td><td><a href="https://islandofislay.co.uk/campsite.php" target="_blank" rel="noopener noreferrer">Port Mor Campsite, Islay</a></td><td>No campsite move. Port Charlotte / Bruichladdich coastal run works well from camp.</td><td>No move</td><td class="weather-cell" data-weather-date="2026-07-07" data-weather-place="Port Charlotte" data-lat="55.7397" data-lon="-6.3783"><span class="weather-loading">Loading forecast...</span></td><td>Best Islay run-from-camp day.</td></tr>
+            <tr><td>12</td><td>Wed 8 Jul</td><td><a href="https://islandofislay.co.uk/campsite.php" target="_blank" rel="noopener noreferrer">Port Mor Campsite, Islay</a></td><td>Jura day: drive to Port Askaig, ferry to Feolin, continue to Craighouse. Return same way.</td><td>~25m each way on Islay + short Jura ferry</td><td class="weather-cell" data-weather-date="2026-07-08" data-weather-place="Port Charlotte" data-lat="55.7397" data-lon="-6.3783"><span class="weather-loading">Loading forecast...</span></td><td>Keep it flexible around ferry timings and dog energy.</td></tr>
+            <tr><td>13</td><td>Thu 9 Jul</td><td><a href="https://tarbertholidaypark.co.uk/" target="_blank" rel="noopener noreferrer">Tarbert Holiday Park Campsite</a></td><td>Drive Port Mor -> Port Askaig. Ferry to Kennacraig, departs 12:35; check-in closes 12:05; arrives 14:30. Drive to Tarbert Holiday Park Campsite for an easy final overnight before home.</td><td>~25m + 1h55 ferry + 20-30m</td><td class="weather-cell" data-weather-date="2026-07-09" data-weather-place="Tarbert" data-lat="55.8620" data-lon="-5.4160"><span class="weather-loading">Loading forecast...</span></td><td>Final tidy-up night, cafe/food fallback, and simple road-home start.</td></tr>
+            <tr><td>14</td><td>Fri 10 Jul</td><td>Home</td><td>Drive Tarbert Holiday Park Campsite -> Lochgilphead -> Inveraray -> Moniaive.</td><td>~3h45-4h before stops</td><td class="weather-cell" data-weather-date="2026-07-10" data-weather-place="Tarbert / home route" data-lat="55.8620" data-lon="-5.4160"><span class="weather-loading">Loading forecast...</span></td><td>Mainland return; avoid Ardrossan/Arran ferry suggestions.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" id="stops">
+      <div class="section-head">
+        <h2>Stops Between Camps</h2>
+        <p>Pick one or two on move days, especially when ferries are involved. Day 2 is the scenic east Kintyre day, so it is the one worth underfilling elsewhere.</p>
+      </div>
+      <div class="table-scroll">
+        <table class="stop-table">
+          <thead>
+            <tr>
+              <th>Day</th>
+              <th>Drive</th>
+              <th>Best stops</th>
+              <th>Dog / run note</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>Moniaive -> Wemyss Bay -> Bute / Roseland Campsite</td>
+              <td><ul class="stop-list"><li><a href="https://www.google.com/maps/search/?api=1&query=Morrisons+Ardrossan" target="_blank" rel="noopener noreferrer">Ardrossan Morrisons</a> for a practical pre-ferry supplies stop.</li><li><a href="https://www.google.com/maps/search/?api=1&query=Rothesay+promenade+Isle+of+Bute" target="_blank" rel="noopener noreferrer">Rothesay</a> promenade for a gentle first-island wander and supplies.</li><li><a href="https://www.google.com/maps/search/?api=1&query=Ettrick+Bay+Isle+of+Bute" target="_blank" rel="noopener noreferrer">Ettrick Bay</a> if you arrive with enough light.</li></ul></td>
+              <td>Keep it light after the ferry and drive. Leads near roads, ducks, shore birds and busy promenades.</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>Roseland -> Rhubodach -> Colintraive -> Portavadie -> Tarbert -> Carradale</td>
+              <td><ul class="stop-list"><li><a href="https://www.google.com/maps/search/?api=1&query=Tighnabruaich+Kyles+of+Bute" target="_blank" rel="noopener noreferrer">Tighnabruaich</a> and Kyles of Bute views on the Cowal side.</li><li><a href="https://portavadie.com/" target="_blank" rel="noopener noreferrer">Portavadie Marina</a> for coffee, loos and Loch Fyne views.</li><li><a href="https://www.google.com/maps/search/?api=1&query=Tarbert+Loch+Fyne+harbour" target="_blank" rel="noopener noreferrer">Tarbert</a> harbour for food or a shop stop.</li><li><a href="https://www.historicenvironment.scot/visit-a-place/places/skipness-castle-and-chapel/" target="_blank" rel="noopener noreferrer">Skipness Castle</a> and Saddell Bay as the scenic east Kintyre pair.</li></ul></td>
+              <td>This is the most fiddly ferry day. I would choose Tarbert plus either Tighnabruaich or Skipness/Saddell, not everything.</td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td>Carradale Bay Campsite -> Machrihanish Campsite</td>
+              <td><ul class="stop-list"><li>Saddell Bay if you did not pause there on Day 2.</li><li><a href="https://www.google.com/maps/search/?api=1&query=Campbeltown+harbour" target="_blank" rel="noopener noreferrer">Campbeltown</a> for fuel, shops, harbour and lunch.</li><li><a href="https://www.google.com/maps/search/?api=1&query=Westport+Beach+Kintyre" target="_blank" rel="noopener noreferrer">Westport Beach</a> after you pitch.</li></ul></td>
+              <td>Short, forgiving day. Good for a scenic beach stop and relaxed evening run.</td>
+            </tr>
+            <tr>
+              <td>8</td>
+              <td>Machrihanish Campsite -> Killegruer / Muasdale Campsite</td>
+              <td><ul class="stop-list"><li>Westport Beach if it still needs proper time.</li><li><a href="https://www.google.com/maps/search/?api=1&query=Southend+Dunaverty+Bay+Kintyre" target="_blank" rel="noopener noreferrer">Southend</a> and Dunaverty Bay if the weather is clear.</li><li>Tayinloan ferry viewpoint, or simply Muasdale beach once you arrive.</li></ul></td>
+              <td>Good beach day, but assume livestock and ground-nesting birds may be around. Strong recall rules matter.</td>
+            </tr>
+            <tr>
+              <td>10</td>
+              <td>Killegruer / Muasdale -> Kennacraig -> Port Askaig -> Port Mor Campsite</td>
+              <td><ul class="stop-list"><li>Tarbert if you want food or a pre-ferry pause.</li><li><a href="https://www.finlaggan.org/" target="_blank" rel="noopener noreferrer">Finlaggan</a> after Port Askaig, if time and dog energy line up.</li><li>Bowmore, Bruichladdich or Port Charlotte for supplies and Loch Indaal atmosphere.</li></ul></td>
+              <td>Ferry day. Finlaggan is special, but it is a lead-managed visit around paths, farmland and wildlife.</td>
+            </tr>
+            <tr>
+              <td>12</td>
+              <td>Jura day from Port Mor Campsite</td>
+              <td><ul class="stop-list"><li>Craighouse shore, village shop, hotel and distillery area.</li><li>Small Isles Bay or Corran Sands if road, ferry timing and weather all behave.</li><li>Keep it centred on one good Jura potter rather than a forced island sweep.</li></ul></td>
+              <td>Jura is deer and wildlife country. Treat it as lead-first unless somewhere is clearly suitable.</td>
+            </tr>
+            <tr>
+              <td>13</td>
+              <td>Port Mor Campsite -> Port Askaig -> Kennacraig -> Tarbert Holiday Park Campsite</td>
+              <td><ul class="stop-list"><li><a href="https://www.islayinfo.com/about-islay/key-places/portnahaven" target="_blank" rel="noopener noreferrer">Portnahaven</a> early, if you want a seal-and-harbour finale.</li><li>Bowmore or Bruichladdich as the simpler pre-ferry option.</li><li>Tarbert harbour once back on the mainland.</li></ul></td>
+              <td>Do the Islay treat before the ferry, then keep the mainland arrival simple and get the final pitch sorted.</td>
+            </tr>
+            <tr>
+              <td>14</td>
+              <td>Tarbert Holiday Park Campsite -> Lochgilphead -> Inveraray -> Moniaive</td>
+              <td><ul class="stop-list"><li><a href="https://www.scottishcanals.co.uk/boating/canal-travel/crinan-canal-skippers-guide" target="_blank" rel="noopener noreferrer">Crinan Canal</a> or Ardrishaig/Lochgilphead for a waterside leg-stretch.</li><li><a href="https://www.nts.org.uk/visit/places/crarae-garden/highlights/family-and-pet-friendly" target="_blank" rel="noopener noreferrer">Crarae Garden</a> if you want a wooded dog walk on lead and have time.</li><li>Inveraray waterfront and Rest and Be Thankful viewpoint.</li></ul></td>
+              <td>Longest drive. Pre-pick one proper stop and one quick viewpoint so the home day does not sprawl.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section two-col" id="practical">
+      <div class="note-card">
+        <h2>Booking Focus</h2>
+        <ul class="plain-list">
+          <li>Booked ferries: Wemyss Bay-Rothesay, Rhubodach-Colintraive and Portavadie-Tarbert, all as all-day one-way tickets.</li>
+          <li>Islay ferry booked as a return: outbound check-in closes 12:30 for the 13:00 sailing, arriving 14:55; return check-in closes 12:05 for the 12:35 sailing, arriving 14:30.</li>
+          <li>Jura ferry office emailed to confirm whether the VW California Ocean qualifies for the car category.</li>
+          <li>Still to book: Jura same-day return ferry and optional Gigha same-day return ferry.</li>
+          <li>All campsites are booked for the current dates.</li>
+          <li>Paid: Roseland, Carradale, Machrihanish and Tarbert Holiday Park.</li>
+          <li>Killegruer / Muasdale is £32 per night, cash on arrival; arrival from 1pm and awning confirmed.</li>
+          <li>Port Mor is payment on arrival: expected £66 with EHU for two adults over three nights; payment by card or cash; awning confirmed.</li>
+          <li>Awning still to confirm at Tarbert Holiday Park.</li>
+          <li>Carradale was booked by phone; arrival is from 2pm and CAMC membership number is needed on arrival.</li>
+        </ul>
+      </div>
+      <div class="note-card">
+        <h2>Dog And Water Notes</h2>
+        <ul class="plain-list">
+          <li>Off-lead only where livestock, ducks and wildlife are clearly not an issue.</li>
+          <li>Islay and Jura are wildlife-heavy; assume leads first, especially near deer, birds and farmland.</li>
+          <li>Paddleboard plans should stay weather-led. Carradale, Loch Indaal and calm Gigha windows are the best candidates.</li>
+          <li>Early canicross is ideal for heat, traffic and busy campsite management.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sources" id="sources">
+      <strong>Sources and caveats.</strong>
+      Campsite and route planning links use the campsite homepages plus
+      <a href="https://www.calmac.co.uk/">CalMac</a>,
+      <a href="https://www.argyll-bute.gov.uk/roads-and-travel/public-transport/port-askaig-islay-feolin-jura-ferry-timetable">Argyll & Bute Council</a>,
+      <a href="https://www.historicenvironment.scot/">Historic Environment Scotland</a>,
+      <a href="https://www.nts.org.uk/">National Trust for Scotland</a>,
+      <a href="https://www.scottishcanals.co.uk/">Scottish Canals</a>,
+      <a href="https://www.finlaggan.org/">Finlaggan Trust</a> and
+      <a href="https://www.islayinfo.com/">Islay Info</a>.
+      Port Mor price notes use the published <a href="https://islayjura.com/directory/port-mor-campsite/">Explore Islay & Jura Port Mor listing</a>.
+      Temperature and precipitation forecasts in the day-by-day table are loaded from <a href="https://open-meteo.com/">Open-Meteo</a> when the page is online.
+      Map backgrounds and routed road geometry are from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> and
+      <a href="https://project-osrm.org/">OSRM</a>.
+      Driving hours and distances are rounded planning estimates, not live sat-nav instructions. Restaurant, cafe, dog access and seasonal opening details should be checked directly before booking.
+    </section>
+  </main>
+
+  <script>
+    document.getElementById("pin-toggle").addEventListener("change", event => {
+      const image = document.getElementById("route-map");
+      image.src = event.target.checked ? image.dataset.numberedSrc : image.dataset.routeOnlySrc;
+    });
+
+    const weatherCells = Array.from(document.querySelectorAll(".weather-cell"));
+    const weatherGroups = new Map();
+
+    function showWeatherUnavailable(cell, message = "Forecast not available yet") {
+      cell.innerHTML = `
+        <span class="weather-place">${cell.dataset.weatherPlace}</span>
+        <span class="weather-unavailable">${message}</span>
+      `;
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function formatMillimetres(value) {
+      if (value === null || value === undefined || Number.isNaN(Number(value))) {
+        return "n/a";
+      }
+      const rounded = Number(value) < 1 ? Number(value).toFixed(1) : Math.round(Number(value)).toString();
+      return `${rounded} mm`;
+    }
+
+    function renderWeather(cell, daily) {
+      const index = daily.time.indexOf(cell.dataset.weatherDate);
+      if (index === -1) {
+        showWeatherUnavailable(cell);
+        return;
+      }
+
+      const min = daily.temperature_2m_min?.[index];
+      const max = daily.temperature_2m_max?.[index];
+      if (min === null || min === undefined || max === null || max === undefined) {
+        showWeatherUnavailable(cell);
+        return;
+      }
+
+      const rain = daily.precipitation_sum?.[index];
+      const rainProbability = daily.precipitation_probability_max?.[index];
+      const probabilityText = rainProbability === null || rainProbability === undefined
+        ? ""
+        : ` · ${Math.round(rainProbability)}%`;
+
+      cell.innerHTML = `
+        <span class="weather-place">${escapeHtml(cell.dataset.weatherPlace)}</span>
+        <strong>${Math.round(min)}-${Math.round(max)}°C</strong>
+        <span class="weather-detail">Rain ${formatMillimetres(rain)}${probabilityText}</span>
+      `;
+    }
+
+    async function fetchWeather(group) {
+      const baseParams = {
+        latitude: group.lat,
+        longitude: group.lon,
+        daily: "temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max",
+        timezone: "Europe/London"
+      };
+      const exactParams = new URLSearchParams({
+        ...baseParams,
+        start_date: group.start,
+        end_date: group.end
+      });
+      const exactResponse = await fetch(`https://api.open-meteo.com/v1/forecast?${exactParams.toString()}`);
+      if (exactResponse.ok) {
+        return exactResponse.json();
+      }
+
+      const fallbackParams = new URLSearchParams({
+        ...baseParams,
+        forecast_days: "16"
+      });
+      const fallbackResponse = await fetch(`https://api.open-meteo.com/v1/forecast?${fallbackParams.toString()}`);
+      if (!fallbackResponse.ok) {
+        throw new Error("Weather feed unavailable");
+      }
+      return fallbackResponse.json();
+    }
+
+    weatherCells.forEach(cell => {
+      const key = `${cell.dataset.lat},${cell.dataset.lon}`;
+      if (!weatherGroups.has(key)) {
+        weatherGroups.set(key, {
+          lat: cell.dataset.lat,
+          lon: cell.dataset.lon,
+          start: cell.dataset.weatherDate,
+          end: cell.dataset.weatherDate,
+          cells: []
+        });
+      }
+      const group = weatherGroups.get(key);
+      group.cells.push(cell);
+      group.start = cell.dataset.weatherDate < group.start ? cell.dataset.weatherDate : group.start;
+      group.end = cell.dataset.weatherDate > group.end ? cell.dataset.weatherDate : group.end;
+    });
+
+    weatherGroups.forEach(async group => {
+      try {
+        const forecast = await fetchWeather(group);
+        group.cells.forEach(cell => renderWeather(cell, forecast.daily));
+      } catch (error) {
+        group.cells.forEach(cell => showWeatherUnavailable(cell, "Forecast unavailable"));
+      }
+    });
+  </script>
+</body>
+</html>
